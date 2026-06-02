@@ -1,0 +1,121 @@
+/* Electrum Dark — print / PDF export stylesheet.
+   Light page for paper (saves ink, max legibility); code panels stay dark so the
+   syntax-highlight colors remain valid. One slide per page. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+@page { size: landscape; margin: 1.2cm; }
+
+body {
+  font: 100% "Inter", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+  color: #16202e;
+  background: #ffffff;
+}
+
+/* Hide all the interactive chrome */
+#blank, #toc, #help, .sidebar,
+.slide aside, .slide footer,
+.presenter_notes, #current_presenter_notes, #presenter_note,
+div.slide div.presenter_notes {
+  display: none !important;
+}
+
+div.presentation > h1 { display: none; }
+
+div.slide {
+  position: relative;
+  width: 100%;
+  min-height: 18cm;
+  padding: 1.4cm 1.6cm;
+  overflow: hidden;
+  page-break-after: always;
+  border: 1px solid #c7d2e0;
+  border-radius: 14px;
+  margin-bottom: 0.6cm;
+  background: #ffffff;
+}
+
+div.slide .inner { width: 100%; }
+
+header h1 {
+  font-size: 30pt;
+  font-weight: 700;
+  color: #0b2447;
+  letter-spacing: -0.01em;
+  border-bottom: 3px solid #0a6be0;
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+}
+header h1 img { max-height: 1.4cm; width: auto; border: 0; }
+
+section { font-size: 15pt; line-height: 1.45; color: #1c2735; }
+section h1 { font-size: 26pt; font-weight: 700; color: #0b2447; margin: 0 0 10px; }
+section h2 { font-size: 18pt; font-weight: 600; color: #0a4ea0; margin: 14px 0 6px; }
+section h3 { font-size: 15pt; font-weight: 600; margin: 10px 0 4px; }
+
+ul, ol { margin: 8px 0 8px 1.4em; }
+li { margin: 6px 0; }
+p { margin: 8px 0; }
+strong { color: #0b2447; font-weight: 700; }
+em { font-style: italic; color: #41506a; }
+a { color: #0a4ea0; text-decoration: none; }
+small { font-size: 0.72em; color: #5a6b86; }
+
+blockquote {
+  margin: 12px 0;
+  padding: 8px 16px;
+  border-left: 4px solid #0a6be0;
+  background: #f1f5fb;
+  font-style: italic;
+  color: #2a3850;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #d7dfea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+header img { border: 0; background: none; }
+
+/* Code: keep the dark panel + the screen syntax colours (defined in screen.css are
+   not loaded for print, so set a compact dark scheme here too). */
+pre, code, tt {
+  font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+code {
+  font-size: 0.9em;
+  background: #eef2f8;
+  color: #0a4ea0;
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+pre {
+  font-size: 11pt;
+  line-height: 1.45;
+  background: #0d1626;
+  color: #c8d4e6;
+  border: 1px solid #243149;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+pre code { background: none; color: inherit; padding: 0; }
+pre .linenos { color: #54637e; padding-right: 14px; }
+pre .c, pre .c1, pre .cm { color: #7e8fb0; font-style: italic; }
+pre .k, pre .kc, pre .kd, pre .kn, pre .kp, pre .kr, pre .kt { color: #6cb6ff; font-weight: 600; }
+pre .o, pre .ow { color: #9fb4d4; }
+pre .p { color: #aab8d0; }
+pre .n { color: #dfe7f2; }
+pre .nt { color: #7fd1ff; font-weight: 600; }
+pre .nf { color: #74b3ff; }
+pre .nb, pre .bp { color: #6cb6ff; }
+pre .nc, pre .nn { color: #e5c07b; }
+pre .s, pre .s1, pre .s2, pre .sb, pre .sd, pre .se, pre .si, pre .sx { color: #8fde9b; }
+pre .m, pre .mi, pre .mf, pre .mo, pre .mh, pre .il { color: #e6a86c; }
+pre .w { color: inherit; }
+pre .err { color: #ff6b6b; }
