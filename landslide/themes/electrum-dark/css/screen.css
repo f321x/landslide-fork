@@ -1,0 +1,529 @@
+/* =====================================================================
+   Electrum Dark — a modern landslide theme in the Electrum design language.
+   Dark · 16:9 (1280×720) · clean & minimal · projector-readable (high contrast).
+   Pairs with the unchanged default slides.js (class-driven slide positioning).
+   ===================================================================== */
+
+/* ----- Bundled fonts (offline-safe; system fallback if they fail) ----- */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400;
+  font-display: swap; src: url("../fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500;
+  font-display: swap; src: url("../fonts/inter-500.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600;
+  font-display: swap; src: url("../fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700;
+  font-display: swap; src: url("../fonts/inter-700.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400;
+  font-display: swap; src: url("../fonts/jetbrains-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 700;
+  font-display: swap; src: url("../fonts/jetbrains-mono-700.woff2") format("woff2"); }
+
+/* ----- Design tokens ----- */
+:root {
+  --bg:        #0b1220;   /* slide background      */
+  --bg-deep:   #070b14;   /* body / letterbox      */
+  --border:    #2a3a56;   /* slide hairline        */
+  --ink:       #e9eef7;   /* primary text          */
+  --body:      #dfe7f2;   /* running text          */
+  --title:     #f3f7fc;   /* headings              */
+  --muted:     #93a3bd;   /* captions / secondary  */
+  --faint:     #7d8dad;   /* footer / line numbers (>=4.5:1 on bg) */
+  --accent:    #3b9aff;   /* Electrum blue         */
+  --accent-2:  #6fc2ff;   /* links / hover         */
+  --accent-3:  #8fbdf2;   /* subheads              */
+  --grad:      linear-gradient(90deg, #1c7cf0, #4ea4ff);
+  --panel:     #0d1626;   /* code / quote surface  */
+  --panel-bd:  #52688f;   /* code / quote border (>=3:1, visible on projector) */
+  --card:      #f6f8fc;   /* image card (legibility safeguard) */
+
+  --font:  "Inter", -apple-system, "Segoe UI", Roboto, system-ui, "Helvetica Neue", Arial,
+           "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  --mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* ----- Base ----- */
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg-deep);
+  color: var(--body);
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+div.presentation {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: table-cell;
+  vertical-align: middle;
+  background: inherit;
+}
+div.presentation > h1 { display: none; }
+
+div.slides, body.expose div.slides.nocontext {
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  position: absolute;
+  display: block;
+}
+div.slides.nocontext {
+  width: 1280px;
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+  left: auto;
+  top: auto;
+}
+
+/* ----- Slide geometry (16:9) ----- */
+div.slide {
+  position: absolute;
+  display: inline;
+  overflow: hidden;
+  width: 1280px;
+  height: 720px;
+  left: 50%;
+  top: 50%;
+  margin-top: -360px;
+  margin-left: -640px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  transition: margin 0.3s ease-in-out;
+}
+
+/* Position classes set by slides.js (scaled from the proven default ratios) */
+.slide.far-past   { display: block; margin-left: -3413px; }
+.slide.past       { display: block; margin-left: -1991px; }
+.slide.current    { display: block; margin-left: -640px;  }
+.slide.future     { display: block; margin-left: 711px;   }
+.slide.far-future { display: block; margin-left: 2133px;  }
+
+body.three-d div.slides {
+  -webkit-transform: translateX(50px) scale(0.8) rotateY(10deg);
+  transform: translateX(50px) scale(0.8) rotateY(10deg);
+}
+
+/* ----- Inner layout: header on top, content below, footer pinned ----- */
+div.slide .inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 44px 72px 48px;
+}
+
+/* Slide title (header > h1) */
+.slide header {
+  flex: 0 0 auto;
+  margin: 0 0 18px;
+  padding: 0;
+}
+.slide header h1,
+.slide header h2,
+.slide header h3 {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  font-size: 50px;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--title);
+}
+/* accent rule under the title */
+.slide .inner > header::after {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 4px;
+  margin-top: 18px;
+  border-radius: 2px;
+  background: var(--grad);
+}
+
+/* Content region */
+.slide section {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  font-size: 27px;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+/* ----- Content typography ----- */
+.slide section h1 { font-size: 42px; font-weight: 700; color: var(--title); margin: 0 0 14px; letter-spacing: -0.015em; }
+.slide section h2 { font-size: 30px; font-weight: 600; color: var(--accent-3); margin: 16px 0 8px; letter-spacing: -0.01em; }
+.slide section h2:first-child { margin-top: 0; }
+.slide section h3 { font-size: 25px; font-weight: 600; color: var(--ink); margin: 16px 0 6px; }
+
+.slide section p { margin: 14px 0; }
+.slide section p:first-child { margin-top: 0; }
+
+.slide strong { color: #ffffff; font-weight: 700; }
+.slide em { font-style: italic; color: #c3cee0; }
+.slide small { font-size: 0.7em; color: var(--muted); font-weight: 400; }
+
+.slide a {
+  color: var(--accent-2);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(111, 194, 255, 0.45);
+}
+.slide a:hover { border-bottom-color: var(--accent-2); }
+
+/* Lists with custom Electrum-blue markers */
+.slide ul { margin: 8px 0; padding: 0; list-style: none; }
+.slide ol { margin: 8px 0; padding-left: 1.6em; list-style: decimal; }
+.slide li { font-size: 27px; line-height: 1.45; margin: 0; padding: 7px 0; }
+
+.slide ul > li { position: relative; padding-left: 32px; }
+.slide ul > li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.6em;
+  width: 9px;
+  height: 9px;
+  border-radius: 2.5px;
+  background: var(--accent);
+}
+.slide ul ul > li::before { background: transparent; border: 2px solid var(--accent); }
+.slide ul ul, .slide ul ol, .slide ol ul, .slide ol ol { margin: 4px 0 4px; }
+.slide ul ul > li, .slide ul ol > li { font-size: 24px; padding: 4px 0; }
+
+/* Ordered lists: clean native numerals in Electrum blue — the browser handles
+   alignment, so the numbers sit on the text baseline with no off-center wobble. */
+.slide ol > li { padding-left: 6px; }
+.slide ol > li::marker { color: var(--accent); font-weight: 700; }
+
+/* Blockquote */
+.slide blockquote {
+  margin: 20px 0;
+  padding: 14px 24px;
+  background: var(--panel);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  color: #cdd9ea;
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.45;
+}
+.slide blockquote p { margin: 0; }
+.slide blockquote p + p { margin-top: 10px; }
+
+/* ----- Images: light card so any diagram/screenshot stays legible on dark ----- */
+.slide section img {
+  display: block;
+  margin: 10px auto;
+  max-width: 100%;
+  height: auto;
+  background: var(--card);
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid #8895b0;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box;
+}
+/* the header logo is not a content image — no card */
+.slide header img { background: none; border: 0; padding: 0; box-shadow: none; border-radius: 0; }
+
+/* ----- Code ----- */
+pre, code, tt, kbd, samp { font-family: var(--mono); }
+
+.slide section code {
+  font-size: 0.86em;
+  background: rgba(59, 154, 255, 0.12);
+  color: #a9d4ff;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(59, 154, 255, 0.20);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.slide pre {
+  background: var(--panel);
+  border: 1px solid var(--panel-bd);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin: 16px 0;
+  font-size: 23px;
+  line-height: 1.5;
+  color: #c8d4e6;
+  max-height: 520px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.slide pre code, .slide pre tt {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  white-space: pre;
+}
+/* code-bearing slides: shrink a touch so long listings fit without a nested
+   inner scrollbar — only the slide section scrolls if needed */
+.slide.has_code pre { font-size: 20px; line-height: 1.4; max-height: none; }
+
+/* Pygments — dark scheme tuned for projector contrast (all on var(--panel)) */
+.slide pre .linenos { color: #7a8bab; padding-right: 18px; -webkit-user-select: none; user-select: none; }
+.hll { background-color: rgba(255, 255, 255, 0.06); display: block; }
+.c, .ch, .cm, .c1, .cs, .cpf { color: #8593b3; font-style: italic; } /* comments */
+.cp { color: #e6a86c; }                                              /* preproc  */
+.err { color: #ff6b6b; }
+.k, .kc, .kd, .kn, .kp, .kr { color: #6cb6ff; font-weight: 600; }    /* keyword  */
+.kt { color: #e5c07b; font-weight: 600; }                            /* keyword.type */
+.o { color: #9fb4d4; }                                               /* operator */
+.ow { color: #c678dd; font-weight: 600; }
+.p { color: #aab8d0; }                                               /* punctuation */
+.n { color: #dfe7f2; }                                               /* name     */
+.na { color: #a9d4ff; }                                              /* attribute*/
+.nb, .bp { color: #6cb6ff; }                                         /* builtin  */
+.nc, .nn { color: #e5c07b; font-weight: 600; }                       /* class/ns */
+.nf, .fm { color: #74b3ff; }                                         /* function */
+.nt { color: #7fd1ff; font-weight: 600; }                            /* tag (JSON keys) */
+.nv, .vc, .vg, .vi { color: #e06c75; }                               /* variable */
+.no { color: #e6a86c; }                                              /* constant */
+.nd { color: #c678dd; }                                              /* decorator*/
+.ni, .ne, .nl, .py { color: #dfe7f2; }
+.s, .s1, .s2, .sb, .sc, .sd, .sh, .sx, .dl { color: #8fde9b; }       /* string   */
+.se, .si, .sr { color: #5fd1bf; }                                    /* escape/interp/regex */
+.ss { color: #e06c75; }
+.m, .mb, .mf, .mh, .mi, .mo, .il { color: #e6a86c; }                 /* number   */
+.w { color: inherit; }
+.gd { color: #ff7b72; } .gi { color: #8fde9b; } .gh { color: #6cb6ff; font-weight: 600; }
+.gu { color: #c678dd; } .gp { color: #6cb6ff; } .gr { color: #ff6b6b; }
+.ge { font-style: italic; } .gs { font-weight: 700; } .gt { color: #ff6b6b; }
+
+/* ----- Footer ----- */
+.slide footer { display: block; }
+.slide footer aside { font-family: var(--font); }
+.slide footer aside.page_number {
+  display: block;
+  position: absolute;
+  bottom: 22px;
+  right: 30px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--faint);
+  letter-spacing: 0.02em;
+}
+.slide footer aside.source {
+  display: none;
+  position: absolute;
+  bottom: 22px;
+  left: 30px;
+  font-size: 15px;
+  color: var(--faint);
+}
+.slide footer aside.source a { color: var(--faint); border: 0; }
+
+/* ----- Title slide (first) — centered hero ----- */
+.slide-wrapper:first-child .slide .inner {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.slide-wrapper:first-child .slide header { margin-bottom: 14px; }
+.slide-wrapper:first-child .slide .inner > header::after { display: none; }
+.slide-wrapper:first-child .slide header h1 { display: block; }
+.slide-wrapper:first-child .slide header img {
+  width: 560px;
+  max-width: 80%;
+  filter: brightness(1.12) saturate(1.05);
+}
+.slide-wrapper:first-child .slide section h1 {
+  font-size: 60px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin: 4px 0 0;
+}
+.slide-wrapper:first-child .slide section p {
+  font-size: 30px;
+  color: var(--muted);
+  margin: 14px 0 0;
+  font-weight: 500;
+}
+
+/* ----- Thanks slide (last) — centered hero ----- */
+.slide-wrapper:last-child .slide .inner {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.slide-wrapper:last-child .slide .inner > header::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+.slide-wrapper:last-child .slide header h1 { display: block; font-size: 60px; font-weight: 700; }
+.slide-wrapper:last-child .slide section { font-size: 28px; }
+.slide-wrapper:last-child .slide section code { font-size: 0.8em; }
+
+/* Heroes: keep the header+section stack at natural height so .inner's
+   justify-content:center can actually center it (section must not flex-grow). */
+.slide-wrapper:first-child .slide section,
+.slide-wrapper:last-child .slide section { flex: 0 0 auto; overflow: visible; }
+
+/* ===================================================================
+   Overview / Exposé (ESC) — scaled thumbnails
+   =================================================================== */
+body.expose div.slides {
+  float: left;
+  position: relative;
+  overflow: auto;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+body.expose .slide-wrapper {
+  float: left;
+  position: relative;
+  margin: 12px;
+  width: 340px;
+  height: 196px;
+}
+body.expose div.slide {
+  display: block;
+  float: left;
+  position: relative;
+  left: auto !important;
+  top: auto !important;
+  margin: 0 !important;
+  width: 1280px;
+  height: 720px;
+  transition: none;
+  transform: scale(0.265);
+  transform-origin: 0 0;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+body.expose div.slide:hover { border-color: var(--accent); }
+body.expose div.slide.current {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 154, 255, 0.35), 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* ===================================================================
+   Presenter view (p) — current + neighbours at half scale, dark notes box
+   =================================================================== */
+body.presenter_view div.slide {
+  display: inline;
+  position: absolute;
+  overflow: hidden;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+  margin-top: -320px;
+  transition: none;
+}
+body.presenter_view .slide.far-past   { display: block; margin-left: -2100px; }
+body.presenter_view .slide.past       { display: block; margin-left: -1380px; }
+body.presenter_view .slide.current    { display: block; margin-left: -660px; border: 2px solid var(--accent); z-index: 2; }
+body.presenter_view .slide.future     { display: block; margin-left: 40px; z-index: 1; }
+body.presenter_view .slide.far-future { display: block; margin-left: 740px; }
+
+div#current_presenter_notes { display: none; }
+body.presenter_view div#current_presenter_notes {
+  visibility: visible;
+  display: block;
+  position: absolute;
+  overflow: auto;
+  left: 50%;
+  top: 50%;
+  margin-left: -660px;
+  margin-top: 120px;
+  z-index: 2;
+  width: 1320px;
+  height: 32%;
+  background: var(--panel);
+  border: 1px solid var(--panel-bd);
+  border-radius: 12px;
+}
+body.presenter_view div#current_presenter_notes section {
+  font-family: var(--font);
+  color: var(--body);
+  display: block;
+  overflow: visible;
+  position: relative;
+  background: transparent;
+  margin: 16px 24px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+body.presenter_view div#current_presenter_notes section p { margin: 0 0 8px; }
+body.presenter_view div#current_presenter_notes header h1 { font-size: 15px; color: var(--muted); display: block; margin: 12px 24px 0; }
+body.presenter_view div#current_presenter_notes section h1 { font-size: 18px; font-weight: 600; color: var(--body); display: block; margin: 8px 0 4px; }
+
+/* presenter notes hidden in the normal flow */
+div.slide div.presenter_notes, div.slides div.presenter_notes { display: none; }
+
+/* ===================================================================
+   Sidebars: Table of Contents + Help
+   =================================================================== */
+.sidebar {
+  clear: both;
+  background: #0c1525;
+  border-right: 3px solid var(--accent);
+  box-shadow: 8px 0 40px rgba(0, 0, 0, 0.55);
+  z-index: 9999999;
+  height: 100%;
+  top: 0;
+  position: absolute;
+  display: block;
+  margin: 0 0 0 -420px;
+  padding: 22px 22px;
+  overflow: auto;
+  color: var(--body);
+  transition: margin 0.25s ease-in-out;
+}
+.sidebar h2 {
+  margin: 0 0 18px;
+  padding: 0 0 12px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--title);
+  border-bottom: 1px solid var(--panel-bd);
+}
+.sidebar table { width: 100%; margin: 0; padding: 0; border-collapse: collapse; }
+.sidebar table caption { display: none; }
+.sidebar tr { border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.sidebar th { text-align: left; font-weight: 400; max-width: 320px; overflow: hidden; padding: 2px 0; }
+.sidebar tr.sub th { text-indent: 20px; font-size: 0.92em; color: var(--muted); }
+.sidebar td { text-align: right; min-width: 24px; color: var(--faint); }
+.sidebar a { display: block; text-decoration: none; border: 0; padding: 6px 6px; color: var(--body); border-radius: 6px; }
+.sidebar a:hover { background: rgba(59, 154, 255, 0.10); color: var(--title); }
+.sidebar tr.active { background: rgba(59, 154, 255, 0.16); }
+.sidebar tr.active a { color: var(--accent-2); }
+
+/* ----- Blank screen (b) ----- */
+#blank {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #000;
+  z-index: 64;
+  display: none;
+}
+
+/* ----- Macros / misc ----- */
+.image-reference { display: inline; }
+.slide .notes { display: none; padding: 12px 16px; background: var(--panel); border: 1px solid var(--panel-bd); border-radius: 10px; color: var(--muted); }
+.slide p.notes { font-size: 90%; }
+.slide .qr img { background: #fff; padding: 8px; border-radius: 8px; }
+
+/* ----- Themed scrollbars ----- */
+::-webkit-scrollbar { height: 10px; width: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #52688f; border-radius: 6px; border: 2px solid var(--panel); }
+::-webkit-scrollbar-thumb:hover { background: #647ba6; }
+* { scrollbar-width: thin; scrollbar-color: #52688f transparent; }
